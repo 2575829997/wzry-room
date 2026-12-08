@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="免登录的王者荣耀十人开黑组队工具">
+  <title>王者开黑组队</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="返回首页"><span class="brand-mark">5v5</span><span>王者开黑组队</span></a>
+      <button id="profileBtn" class="icon-button" type="button" aria-label="个人资料">资料</button>
+    </header>
+
+    <main>
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="eyebrow">NO LOGIN · JUST PLAY</div>
+          <h1>十个人，<span>开一局。</span></h1>
+          <p>创建房间，邀请好友，自动分成两支五路齐全的队伍。</p>
+          <div class="hero-tags"><span>免注册</span><span>实时同步</span><span>随机分队</span></div>
+        </div>
+
+        <section class="panel profile-panel">
+          <div class="section-heading">
+            <div><div class="eyebrow">PLAYER PROFILE</div><h2>你的开黑资料</h2></div>
+            <span class="step-chip">01 / 02</span>
+          </div>
+          <label class="field-label" for="nickname">游戏昵称</label>
+          <input id="nickname" maxlength="12" autocomplete="nickname" placeholder="输入你的昵称（1–12字）">
+          <div class="field-row"><span class="field-label">可玩位置</span><span class="muted small">至少选择一个，可多选</span></div>
+          <div id="positionChoices" class="position-grid">
+            <button type="button" class="position-choice" data-position="top">对抗路</button>
+            <button type="button" class="position-choice" data-position="jungle">打野</button>
+            <button type="button" class="position-choice" data-position="mid">中路</button>
+            <button type="button" class="position-choice" data-position="adc">发育路</button>
+            <button type="button" class="position-choice" data-position="support">游走</button>
+          </div>
+          <p id="profileHint" class="hint">选择你愿意玩的分路，匹配时只会安排你勾选的位置。</p>
+          <button id="saveProfileBtn" class="button button-secondary full" type="button">保存资料</button>
+        </section>
+
+        <div class="home-actions">
+          <button id="createRoomBtn" class="button button-primary full" type="button">创建房间 <span>→</span></button>
+          <div class="join-row">
+            <input id="roomCodeInput" inputmode="numeric" maxlength="6" placeholder="输入 6 位房间号">
+            <button id="joinRoomBtn" class="button button-outline" type="button">加入房间</button>
+          </div>
+          <p class="muted tiny center">房间为临时房间，不保存历史战绩。</p>
+        </div>
+      </section>
+
+      <section id="roomView" class="view hidden">
+        <div class="room-heading">
+          <div><div class="eyebrow">PRIVATE ROOM</div><h1>开黑房间</h1><p id="roomSubtitle" class="muted">等待好友加入</p></div>
+          <div class="room-count"><strong id="memberCount">0</strong><span>/ 10 人</span></div>
+        </div>
+
+        <section class="panel invite-panel">
+          <div><span class="muted small">房间号</span><div id="roomCodeDisplay" class="room-code">------</div></div>
+          <div class="invite-actions">
+            <button id="copyCodeBtn" class="button button-secondary" type="button">复制房间号</button>
+            <button id="shareBtn" class="button button-primary" type="button">邀请好友</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><div class="eyebrow">PLAYERS</div><h2>房间成员</h2></div><span id="roomStatus" class="status-pill">等待中</span></div>
+          <div id="membersList" class="members-list"></div>
+          <div id="roomNotice" class="notice hidden"></div>
+        </section>
+
+        <section id="resultPanel" class="panel hidden">
+          <div class="section-heading"><div><div class="eyebrow">MATCH RESULT</div><h2>分组结果</h2></div><span class="status-pill success">匹配完成</span></div>
+          <div id="teams" class="teams"></div>
+        </section>
+
+        <div class="room-actions">
+          <button id="matchBtn" class="button button-primary full hidden" type="button">开始随机匹配</button>
+          <button id="rematchBtn" class="button button-primary full hidden" type="button">重新匹配</button>
+          <button id="leaveBtn" class="button button-outline full" type="button">退出房间</button>
+          <button id="dissolveBtn" class="button button-danger full hidden" type="button">解散房间</button>
+        </div>
+      </section>
+    </main>
+    <footer>王者开黑组队 · 朋友之间，简单开一局</footer>
+  </div>
+
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="section-heading"><div><div class="eyebrow">YOUR PROFILE</div><h2 id="modalTitle">编辑资料</h2></div><button id="closeModalBtn" class="icon-button" type="button">✕</button></div>
+      <label class="field-label" for="modalNickname">游戏昵称</label>
+      <input id="modalNickname" maxlength="12" placeholder="输入昵称">
+      <div class="field-row"><span class="field-label">可玩位置</span><span class="muted small">至少选择一个</span></div>
+      <div id="modalPositionChoices" class="position-grid">
+        <button type="button" class="position-choice" data-position="top">对抗路</button>
+        <button type="button" class="position-choice" data-position="jungle">打野</button>
+        <button type="button" class="position-choice" data-position="mid">中路</button>
+        <button type="button" class="position-choice" data-position="adc">发育路</button>
+        <button type="button" class="position-choice" data-position="support">游走</button>
+      </div>
+      <button id="modalSaveBtn" class="button button-primary full" type="button">保存修改</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
